@@ -1,0 +1,364 @@
+/* styles.css - Stranger Things Theme */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Members Page Wrapper */
+.members-page {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Retro TV Scanlines Effect */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      transparent 1px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.15) 3px);
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.1;
+}
+
+/* Header */
+header {
+  padding: 40px 20px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #1a0000 0%, #000 70%);
+  border-bottom: 2px solid #ff0000;
+  box-shadow: 0 5px 30px rgba(255, 0, 0, 0.3);
+  position: relative;
+  z-index: 10;
+}
+
+.page-title {
+  font-size: 4rem;
+  font-weight: bold;
+  letter-spacing: 1rem;
+  color: #ff0000;
+  text-shadow:
+    0 0 10px #ff0000,
+    0 0 20px #ff0000,
+    0 0 40px #ff0000,
+    0 0 80px #ff0000;
+  animation: flicker 4s infinite alternate;
+  margin-bottom: 10px;
+}
+
+@keyframes flicker {
+
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    text-shadow:
+      0 0 10px #ff0000,
+      0 0 20px #ff0000,
+      0 0 40px #ff0000,
+      0 0 80px #ff0000;
+  }
+
+  20%,
+  24%,
+  55% {
+    text-shadow: 0 0 5px #ff0000;
+  }
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #ff6666;
+  letter-spacing: 3px;
+}
+
+/* Main Container */
+.container {
+  max-width: 1400px;
+  margin: 60px auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 5;
+}
+
+/* Filter Buttons */
+.filter-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 12px 30px;
+  background: transparent;
+  color: #ff0000;
+  border: 2px solid #ff0000;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+  font-family: 'Courier New', monospace;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #ff0000;
+  color: #000;
+  box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+  transform: translateY(-2px);
+}
+
+/* Members Grid */
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 20px 0;
+}
+
+/* Member Card */
+.member-card {
+  background: rgba(10, 0, 0, 0.8);
+  border: 2px solid #ff0000;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+}
+
+.member-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.member-card:hover::before {
+  opacity: 1;
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.member-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 10px 40px rgba(255, 0, 0, 0.6);
+  border-color: #ff3333;
+}
+
+.member-card.hidden {
+  display: none;
+}
+
+.member-image {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(135deg, #1a0000 0%, #330000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  border-bottom: 2px solid #ff0000;
+  position: relative;
+  overflow: hidden;
+}
+
+.member-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.member-card:hover .member-image::after {
+  left: 100%;
+}
+
+.member-info {
+  padding: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.member-name {
+  font-size: 1.5rem;
+  color: #ff0000;
+  text-shadow: 0 0 10px #ff0000;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.member-role {
+  font-size: 1rem;
+  color: #ff6666;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.member-status {
+  display: inline-block;
+  padding: 5px 15px;
+  font-size: 0.8rem;
+  background: rgba(255, 0, 0, 0.2);
+  border: 1px solid #ff0000;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.member-bio {
+  margin-top: 15px;
+  color: #ccc;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.member-card:hover .member-bio {
+  max-height: 200px;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #0a0000;
+  border: 3px solid #ff0000;
+  max-width: 600px;
+  width: 100%;
+  padding: 40px;
+  position: relative;
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+  animation: modalAppear 0.3s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 2rem;
+  color: #ff0000;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg);
+  text-shadow: 0 0 20px #ff0000;
+}
+
+.modal-header {
+  font-size: 2rem;
+  color: #ff0000;
+  text-shadow: 0 0 10px #ff0000;
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+}
+
+.modal-body {
+  color: #ccc;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.modal-body p {
+  margin-bottom: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2.5rem;
+    letter-spacing: 0.5rem;
+  }
+
+  .members-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .modal-content {
+    padding: 30px 20px;
+  }
+}
